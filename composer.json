@@ -1,0 +1,46 @@
+{
+  "name": "hectororm/skills",
+  "description": "Official Agent Skills for idiomatic Hector ORM development",
+  "type": "library",
+  "keywords": [
+    "hectororm",
+    "orm",
+    "php",
+    "agent-skills",
+    "coding-agents"
+  ],
+  "license": "MIT",
+  "homepage": "https://gethectororm.com",
+  "support": {
+    "issues": "https://github.com/hectororm/skills/issues",
+    "source": "https://github.com/hectororm/skills",
+    "docs": "https://gethectororm.com/docs/1.x/"
+  },
+  "authors": [
+    {
+      "name": "Ronan Giron",
+      "email": "ronan@getberlioz.com"
+    }
+  ],
+  "require-dev": {
+    "php": "^8.4",
+    "ext-pdo_sqlite": "*",
+    "berlioz/http-message": "^3.0",
+    "hectororm/hectororm": "^1.7",
+    "phpunit/phpunit": "^13.0",
+    "ramsey/uuid": "^4.7"
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Example\\": "tests/fixtures/Example/"
+    }
+  },
+  "suggest": {
+    "llm/skills": "Sync the Hector ORM skill into your project's agent skills directory"
+  },
+  "extra": {
+    "skills": {
+      "source": "skills"
+    }
+  }
+}

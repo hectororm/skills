@@ -1,0 +1,92 @@
+name: Validate skills
+
+on:
+  push:
+    branches:
+      - main
+      - '*.x'
+  pull_request: ~
+  schedule:
+    - cron: '0 5 * * 1'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 'Checkout code'
+        uses: actions/checkout@v6
+
+      - name: 'Setup Python'
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: 'Setup PHP'
+        uses: shivammathur/setup-php@v2
+        env:
+          # Temporary workaround while setup-php@v2 is still Node 20.
+          ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: 'true'
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+          coverage: none
+
+      - name: 'Validate the Composer package and release archive'
+        run: |
+          composer validate --strict
+          package=$(mktemp -d)
+          git archive HEAD | tar -x -C "$package"
+          test -f "$package/composer.json"
+          diff -r skills "$package/skills"
+
+      - name: 'Validate Agent Skills metadata'
+        run: |
+          python -m pip install skills-ref==0.1.1
+          agentskills validate skills/hectororm
+
+      - name: 'Check references and PHP examples'
+        run: php .github/check-references.php
+
+  examples:
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        hector: [ '^1.7', '1.x-dev' ]
+
+    name: Examples on Hector ORM ${{ matrix.hector }}
+
+    continue-on-error: ${{ matrix.hector == '1.x-dev' }}
+
+    steps:
+      - name: 'Checkout code'
+        uses: actions/checkout@v6
+
+      - name: 'Setup PHP'
+        uses: shivammathur/setup-php@v2
+        env:
+          # Temporary workaround while setup-php@v2 is still Node 20.
+          ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: 'true'
+        with:
+          php-version: '8.4'
+          extensions: pdo, pdo-sqlite
+          tools: composer:v2
+          coverage: none
+
+      - name: 'Install dependencies'
+        run: composer update --with "hectororm/hectororm:${{ matrix.hector }}" --prefer-dist --no-interaction --no-progress --no-audit
+
+      - name: 'Audit dependencies'
+        run: composer audit --locked
+
+      - name: 'Execute the PHP examples of the references'
+        run: vendor/bin/phpunit
