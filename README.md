@@ -11,8 +11,6 @@ The task table in `SKILL.md` identifies the reference files for each task.
 The files cover setup, schema inspection, entity mapping, queries, collections, writes, migrations,
 tests, troubleshooting, and upgrades.
 
-**Status:** The [pilot project](https://github.com/hectororm/hectororm/issues/222) is in progress.
-
 ## Compatibility
 
 Use the `1.x` branch for Hector ORM 1.x or its standalone components.
@@ -25,76 +23,79 @@ Before you use an example, check that your package version includes the necessar
 
 ## Installation
 
-Select one installation method. Run the commands from the root directory of your PHP project.
+Select the method for your agent. Run the commands from the root directory of your PHP project.
 
-### Install from a local copy
+| Agent or tool | Method | Updates |
+|---|---|---|
+| OpenCode | [Catalog](#opencode) | Automatic |
+| Claude Code | [Plugin](#claude-code) | `claude plugin update hectororm@hectororm` |
+| Codex | [Plugin](#codex) | `codex plugin marketplace upgrade hectororm` |
+| Other agents | [Copy of the skill](#other-agents) | `npx skills update` |
+| PHP projects | [Composer package](#composer) | `composer update` |
 
-The examples use `../skills` for the local copy of this repository.
-If you use a different directory, replace `../skills` with its path.
+### OpenCode
 
-To install the skill with `npx`, run this command:
+Add the catalog to the `skills` list in `opencode.json`:
 
-```bash
-npx skills add ../skills
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["https://raw.githubusercontent.com/hectororm/skills/1.x/skills/"]
+}
 ```
 
-For manual installation, copy `../skills/skills/hectororm/` to `.agents/skills/hectororm/`.
-Include the `references/` directory.
+OpenCode downloads the skill and updates it when the catalog changes.
 
-### Install from GitHub
+### Claude Code
 
-Use this method if you have access to a version of the repository that contains the skill.
+```bash
+claude plugin install hectororm --marketplace hectororm/skills
+```
+
+This command requires Claude Code 2.1.275 or later. In a session, the skill is `/hectororm:hectororm`.
+
+### Codex
+
+```bash
+codex plugin marketplace add hectororm/skills
+codex plugin add hectororm@hectororm
+```
+
+### Other agents
+
+These commands copy the skill to `.agents/skills/hectororm/`.
+Agents that use the [Agent Skills](https://agentskills.io) format read this directory.
 
 | Tool | Command |
 |---|---|
 | `npx` | `npx skills add hectororm/skills` |
 | GitHub CLI | `gh skill install hectororm/skills hectororm` |
 
-To install a specific version, replace `TAG` with a release tag or a commit SHA from this repository.
+To install a specific version with the GitHub CLI, replace `TAG` with a release tag or a commit SHA:
 
 ```bash
 gh skill install hectororm/skills hectororm@TAG
 ```
 
-### Install with Composer
+For manual installation, copy `skills/hectororm/` from this repository to `.agents/skills/hectororm/`.
+Include the `references/` directory.
+
+### Composer
 
 The `hectororm/skills` package contains the skill and its reference files.
 It has no runtime dependencies. The [llm/skills](https://packagist.org/packages/llm/skills) plugin is optional.
-
-#### During the pilot
-
-1. Make sure that the local copy in `../skills` uses the `1.x` branch.
-2. Add the local repository to your project:
-
-   ```bash
-   composer config repositories.hector-skills path ../skills
-   ```
-
-3. Install the package as a development dependency:
-
-   ```bash
-   composer require --dev hectororm/skills:1.x-dev
-   ```
-
-#### After the first stable 1.x release on Packagist
-
-If you used the local repository during the pilot, remove its configuration first:
-
-```bash
-composer config --unset repositories.hector-skills
-```
 
 Select one command:
 
 | Packages to install | Command |
 |---|---|
-| Skill only | `composer require --dev hectororm/skills:^1.0` |
-| Skill and plugin | `composer require --dev hectororm/skills:^1.0 llm/skills` |
+| Skill only | `composer require --dev hectororm/skills` |
+| Skill and plugin | `composer require --dev hectororm/skills llm/skills` |
 
-#### Make the skill available to the agent
+Before the first stable release, use `hectororm/skills:1.x-dev` as the package name in these commands.
 
 Composer installs the skill in `vendor/hectororm/skills/skills/hectororm/`.
-Select one of the following methods.
+Select one of the following methods to make the skill available to the agent.
 
 **With the plugin:** The plugin reads `extra.skills.source` in `composer.json` to find the skill.
 Run this command to copy the skill to the directory that the agent uses:
