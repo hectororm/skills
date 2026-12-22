@@ -1,0 +1,30 @@
+{
+    "skills": [
+        {
+            "name": "hectororm",
+            "version": "094401dcde7c",
+            "files": [
+                "SKILL.md",
+                "references/advanced-queries.md",
+                "references/batch.md",
+                "references/bootstrap.md",
+                "references/collections.md",
+                "references/data-types.md",
+                "references/diagnostics.md",
+                "references/entity.md",
+                "references/migrations.md",
+                "references/pagination-http.md",
+                "references/pagination.md",
+                "references/persistence.md",
+                "references/queries.md",
+                "references/relationships.md",
+                "references/repository.md",
+                "references/review.md",
+                "references/schema.md",
+                "references/testing.md",
+                "references/transactions.md",
+                "references/upgrade.md"
+            ]
+        }
+    ]
+}

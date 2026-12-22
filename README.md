@@ -138,9 +138,13 @@ Run these commands from the root directory of this repository:
 composer validate --strict
 agentskills validate skills/hectororm
 php .github/check-references.php
+php .github/build-catalog.php
 composer update
 vendor/bin/phpunit
 ```
+
+`build-catalog.php` writes `skills/index.json`, the catalog that OpenCode reads.
+If you change a file of the skill, run this script and commit the result. The CI workflow fails if the catalog is out of date.
 
 #### Example scenarios
 

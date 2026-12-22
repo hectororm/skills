@@ -1,8 +1,10 @@
 * text=auto
 *.md text eol=lf
 
+/.claude-plugin export-ignore
 /.gitattributes export-ignore
 /.github export-ignore
 /.gitignore export-ignore
 /phpunit.xml.dist export-ignore
+/plugin.json export-ignore
 /tests export-ignore

@@ -1,0 +1,15 @@
+{
+  "name": "hectororm",
+  "description": "Official Agent Skills for idiomatic Hector ORM development",
+  "owner": {
+    "name": "Ronan Giron",
+    "email": "ronan@getberlioz.com"
+  },
+  "plugins": [
+    {
+      "name": "hectororm",
+      "source": "./",
+      "description": "Set up, use, test, debug or upgrade Hector ORM and its standalone PHP components"
+    }
+  ]
+}

@@ -55,6 +55,11 @@ jobs:
       - name: 'Check references and PHP examples'
         run: php .github/check-references.php
 
+      - name: 'Check that the OpenCode catalog is up to date'
+        run: |
+          php .github/build-catalog.php
+          git diff --exit-code skills/index.json
+
   examples:
     runs-on: ubuntu-latest
 
