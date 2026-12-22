@@ -2,6 +2,7 @@
     "skills": [
         {
             "name": "hectororm",
+            "description": "Set up, use, test, debug or upgrade Hector ORM and its standalone PHP components (hectororm/hectororm, hectororm/orm, hectororm/query, hectororm/connection, hectororm/migration and related packages). Use for schema inspection, entities, custom types, relationships, queries, subqueries, sorting, collections, HTTP pagination, repositories, writes, transactions, migrations, batch jobs and database performance. Also use when reviewing or refactoring database code in a Hector project, including raw SQL, hand-mapped rows and N+1 queries, even if the request does not name Hector.",
             "version": "094401dcde7c",
             "files": [
                 "SKILL.md",
